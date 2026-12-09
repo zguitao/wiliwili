@@ -9,8 +9,8 @@ git config --global --add safe.directory `pwd`
 
 BASE_URL="https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/"
 
-# Ensure fakeroot and patch are present (all switch-* libs are preinstalled in devkita64)
-apt-get update && apt-get install -y --no-install-recommends fakeroot patch
+# Ensure fakeroot, patch, and zstd are present (all switch-* libs are preinstalled in devkita64)
+apt-get update && apt-get install -y --no-install-recommends fakeroot patch zstd
 
 # Build patched switch-ffmpeg from source (with nvtegra_uaf_fix.patch)
 FFMPEG_BUILD_DIR="/tmp/switch-ffmpeg-build"
