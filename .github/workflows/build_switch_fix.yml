@@ -1,0 +1,27 @@
+name: Build Switch nvtegra UAF Fix
+
+on:
+  push:
+    branches:
+      - fix-switch-nvtegra-uaf
+  workflow_dispatch:
+
+jobs:
+  build-switch-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Build Patched Switch NRO
+        run: |
+          docker run --rm -v $(pwd):/data devkitpro/devkita64:20251117 bash -c "chmod +x /data/scripts/build_switch.sh && /data/scripts/build_switch.sh"
+
+      - name: Upload Patched NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiliwili-switch-nvtegra-uaf-fix
+          path: "cmake-build-switch/wiliwili.nro"
